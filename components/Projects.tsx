@@ -236,10 +236,18 @@ export default function Projects() {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  <span className={styles.link}>{p.repo ? "VIEW ON GITHUB →" : "PRIVATE REPO"}</span>
+                  {p.live && p.repo ? (
+                    // two separate links, so the card itself is not a link (anchors cannot nest)
+                    <div className={styles.links}>
+                      <a href={p.repo} target="_blank" rel="noreferrer">VIEW ON GITHUB →</a>
+                      <a href={p.live} target="_blank" rel="noreferrer">LIVE DEMO →</a>
+                    </div>
+                  ) : (
+                    <span className={styles.link}>{p.repo ? "VIEW ON GITHUB →" : "PRIVATE REPO"}</span>
+                  )}
                 </div>
               );
-              return p.repo ? (
+              return p.repo && !p.live ? (
                 <a key={p.name} href={p.repo} target="_blank" rel="noreferrer" className={styles.card} onPointerMove={tilt} onPointerLeave={untilt}>
                   {inner}
                 </a>

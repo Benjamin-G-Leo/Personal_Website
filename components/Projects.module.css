@@ -46,6 +46,12 @@
 .card ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .card li { background: var(--ink); color: var(--paper); font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; }
 .link { font-family: var(--font-comic), Impact, sans-serif; letter-spacing: 0.08em; color: var(--red); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.links a {
+  font-family: var(--font-comic), Impact, sans-serif; letter-spacing: 0.08em; color: var(--red);
+  text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.15s;
+}
+.links a:hover, .links a:focus-visible { border-bottom-color: var(--red); outline: none; }
 @media (max-width: 600px) { .wrap { padding-left: 16px; padding-right: 16px; } }
 
 .card { perspective: 800px; position: relative; }
