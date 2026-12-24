@@ -98,16 +98,6 @@
         "live": "https://fin-track-six-flame.vercel.app"
       },
       {
-        "name": "Ignite Students Club",
-        "description": "Website of the Microsoft Ignite Students Club at Amrita Vishwa Vidyapeetham, Bengaluru. A team project with animated sections for events, teams and members, and light and dark themes.",
-        "skills": [
-          "React",
-          "JavaScript",
-          "Vite"
-        ],
-        "live": "https://ignite-students-club.vercel.app/"
-      },
-      {
         "name": "WebOS",
         "description": "A Spider-Verse \"operating system\" dashboard in a single HTML file, with a live radar, sliders and a terminal feed. My first HTML project.",
         "skills": [
