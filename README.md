@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.svg" width="88" alt="A spider hanging from a web">
+
 # Ben Gary Leo: Portfolio
 
 **A Spider-Man themed portfolio. Scroll down,<br>and a web thread pulls each project into view.**
@@ -10,7 +12,7 @@
 ![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?logo=greensock&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?logo=vercel&logoColor=white)
 
-[**Visit the site**](https://personal-website-ben-c6ea.vercel.app) · [**What's on it**](#whats-on-it) · [**Edit the content**](#edit-the-content) · [**Run it**](#run-it)
+[**Visit the site**](https://personal-website-ben-c6ea.vercel.app) · [**What's on it**](#whats-on-it) · [**How it works**](#how-it-works) · [**Edit the content**](#edit-the-content) · [**Run it**](#run-it)
 
 <a href="https://personal-website-ben-c6ea.vercel.app"><img src="docs/screenshots/hero.jpg" width="820" alt="Hero section: a spider hanging from a thread above the name Ben Gary Leo"></a>
 
@@ -31,6 +33,28 @@
 
 **Motion is optional.** Animations respect `prefers-reduced-motion`, and the layout has been checked at phone (375px) and
 desktop widths.
+
+## How it works
+
+```mermaid
+flowchart LR
+  J["JSON files<br/>projects, about, profile"] --> N["Next.js<br/>builds static pages"]
+  N --> B["Your browser"]
+  B --> L["Intro"]
+  L -->|"signals it's done"| H["Hero animates"]
+  SC["Scrolling<br/>(Lenis)"] --> ST["ScrollTrigger"]
+  ST --> P["Thread draws,<br/>cards swing in"]
+```
+
+**Content and design are separate.** Components read their text from JSON, so adding a project card means adding one entry.
+
+**The page opens in order.** The intro draws a portrait from dots, then signals that it's leaving. The hero waits for that
+signal, with a timer as a safety net, before its web draws itself.
+
+**Scrolling drives the story.** Lenis smooths the scroll. ScrollTrigger turns scroll position into animation progress, so the
+thread grows as you move down and shrinks as you go back up.
+
+**Nothing loads from elsewhere.** The pages are static, and the security policy blocks scripts, styles and fonts from other sites.
 
 ## Edit the content
 
@@ -55,24 +79,39 @@ npm run dev
 
 Open http://localhost:3000. Also available: `npm run build` and `npm run lint`.
 
-## Built with
+## Why these tools
 
-| Area | Technology |
+| Technology | What it does here | Why it fits |
+|---|---|---|
+| **Next.js 16** | Builds and serves the site | Produces static pages that load fast and are easy for search engines to read |
+| **React 19** | Splits the page into sections | Each section keeps its own markup, styles and animation |
+| **TypeScript** | The code itself | Catches a mistyped field before the site is published |
+| **GSAP + ScrollTrigger** | Every animation | Precise timelines that can be tied to scrolling, which plain CSS struggles with |
+| **Lenis** | Smooth scrolling | Even scroll movement keeps the thread animation smooth |
+| **CSS Modules** | Styling | Styles for one section can't leak into another |
+| **Vercel** | Hosting | Every push to `main` publishes the site |
+
+## What each file does
+
+| File | What it does |
 |---|---|
-| **Framework** | Next.js 16 (App Router), React 19, TypeScript |
-| **Motion** | GSAP with ScrollTrigger, Lenis smooth scrolling |
-| **Styling** | One CSS module per component |
-| **Security** | Content Security Policy and other headers, set in [`next.config.ts`](next.config.ts) |
-| **Hosting** | Vercel; every push to `main` deploys |
+| [`page.tsx`](app/page.tsx) | Puts the sections in order |
+| [`layout.tsx`](app/layout.tsx), [`globals.css`](app/globals.css) | Fonts, page details and shared styles |
+| [`Loader.tsx`](components/Loader.tsx) | The intro: a portrait assembled from dots, then a web |
+| [`Hero.tsx`](components/Hero.tsx) | The title, web lines and hanging spider |
+| [`About.tsx`](components/About.tsx) | Bio, education, skills and certifications |
+| [`Projects.tsx`](components/Projects.tsx) | The scroll-drawn thread, domains and project cards |
+| [`Contact.tsx`](components/Contact.tsx) | Contact links |
+| [`Nav.tsx`](components/Nav.tsx) | The sticky menu, its drop-downs and the active section |
+| [`Background.tsx`](components/Background.tsx) | Section glows and corner webs |
+| [`Cursor.tsx`](components/Cursor.tsx) | The custom cursor |
+| [`SmoothScroll.tsx`](components/SmoothScroll.tsx) | Connects Lenis to the animations |
+| [`projects.json`](data/projects.json), [`about.json`](data/about.json), [`profile.json`](data/profile.json) | All the content |
+| [`portrait.json`](data/portrait.json) | The dots that make up the intro portrait |
+| [`next.config.ts`](next.config.ts) | Security headers |
+| [`GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md) | A map of the code, made with graphify |
 
-## Explore the code
-
-| Path | What's there |
-|---|---|
-| [`app/`](app) | Layout, global styles and the home page |
-| [`components/`](components) | Each section, plus the loader, cursor, background and smooth scrolling |
-| [`data/`](data) | All the content |
-| [`graphify-out/`](graphify-out/GRAPH_REPORT.md) | A map of the code, made with [graphify](https://github.com/safishamsi/graphify). Download `graph.html` to explore it. |
+Each component has a matching `.module.css` file for its styles.
 
 ## Next ideas
 
