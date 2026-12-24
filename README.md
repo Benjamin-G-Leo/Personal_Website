@@ -119,6 +119,11 @@ Each component has a matching `.module.css` file for its styles.
 - [ ] Resume download
 - [ ] Custom domain
 
+## License
+
+**All rights reserved.** You're welcome to read the code, but you may not copy, reuse, modify or deploy it without written
+permission. See [LICENSE](LICENSE).
+
 ---
 
 <sub>A personal fan-themed project, not affiliated with Marvel or Sony.</sub>
