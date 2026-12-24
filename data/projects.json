@@ -5,6 +5,19 @@
     "tagline": "Pipelines, classifiers and LLM-powered tools, directed and tested by me",
     "projects": [
       {
+        "name": "PromiseLine",
+        "description": "Atlassian Forge app built by a team of two for Codegeist 2026. Links what you promised a customer to the Jira work that delivers it, checks sprint and release dates every hour, and warns the owner before the promise breaks. Includes a Rovo agent and MCP tools.",
+        "skills": [
+          "TypeScript",
+          "Atlassian Forge",
+          "React",
+          "Rovo",
+          "MCP"
+        ],
+        "repo": "https://github.com/Benjamin-G-Leo/Codegeist-Atlassian-2026",
+        "video": "https://youtu.be/HorZeSEWx70"
+      },
+      {
         "name": "INDRA",
         "description": "National Disaster Risk Analysis Platform (Smart India Hackathon team project). Cleans 5,000 raw posts to ~4,250 across English, Hindi and Hinglish, classifies 23 hazard types at 97% accuracy (99% with rules), and verifies against IMD bulletins.",
         "skills": [
@@ -14,7 +27,8 @@
           "Next.js",
           "Vercel"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/INDRA_SIH"
+        "repo": "https://github.com/Benjamin-G-Leo/INDRA_SIH",
+        "live": "https://indra-dashboard-zeta.vercel.app"
       },
       {
         "name": "Jester",
@@ -38,7 +52,8 @@
           "LLM API",
           "Render"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/NIMBUS_AEGIS_RELIEFMATCH"
+        "repo": "https://github.com/Benjamin-G-Leo/NIMBUS_AEGIS_RELIEFMATCH",
+        "live": "https://nimbus-aegis.onrender.com/"
       },
       {
         "name": "Staff Email Automation",
@@ -60,7 +75,7 @@
           "OpenRouter"
         ],
         "repo": "https://github.com/Benjamin-G-Leo/Career_Map",
-        "live": "https://careermap-ben-c6ea.vercel.app"
+        "live": "https://careermap-pearl.vercel.app"
       }
     ]
   },
@@ -83,33 +98,37 @@
         "live": "https://fin-track-six-flame.vercel.app"
       },
       {
-        "name": "Brandspix",
-        "description": "TypeScript web project.",
+        "name": "Ignite Students Club",
+        "description": "Website of the Microsoft Ignite Students Club at Amrita Vishwa Vidyapeetham, Bengaluru. A team project with animated sections for events, teams and members, and light and dark themes.",
         "skills": [
-          "TypeScript",
-          "Web"
+          "React",
+          "JavaScript",
+          "Vite"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/brandspix"
+        "live": "https://ignite-students-club.vercel.app/"
       },
       {
         "name": "WebOS",
-        "description": "A web operating system built with HTML, my first project of that kind.",
+        "description": "A Spider-Verse \"operating system\" dashboard in a single HTML file, with a live radar, sliders and a terminal feed. My first HTML project.",
         "skills": [
           "HTML",
-          "CSS",
-          "JavaScript"
+          "Tailwind CSS",
+          "JavaScript",
+          "Canvas"
         ],
         "repo": "https://github.com/Benjamin-G-Leo/Project_002_WebOS"
       },
       {
         "name": "KanBan Sakura",
-        "description": "AI-assisted Kanban board built with Claude, and a sandbox for testing new tools.",
+        "description": "A Kanban board in a pixel-art cherry blossom garden. Tasks move one stage at a time, and optional AI breaks big ones into subtasks. Also my sandbox for testing new tools.",
         "skills": [
-          "JavaScript",
-          "Claude",
-          "Experiments"
+          "React",
+          "Express",
+          "Tailwind CSS",
+          "OpenRouter"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/KanBan_Sakura"
+        "repo": "https://github.com/Benjamin-G-Leo/KanBan_Sakura",
+        "live": "https://kanbansakura.vercel.app"
       }
     ]
   },
@@ -120,13 +139,15 @@
     "projects": [
       {
         "name": "Volt Runner",
-        "description": "Futuristic browser arcade game where you control a glowing runner and collect energy orbs.",
+        "description": "Neon arcade game for desktop and phone. Collect orbs, build combos and dodge obstacles. Plays offline, with an optional account and a public leaderboard.",
         "skills": [
           "TypeScript",
-          "Game Loop",
-          "Canvas"
+          "Canvas",
+          "Supabase",
+          "PWA"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/Voltrunner"
+        "repo": "https://github.com/Benjamin-G-Leo/Voltrunner",
+        "live": "https://volt-runner-theta.vercel.app/"
       }
     ]
   },
@@ -147,13 +168,14 @@
       },
       {
         "name": "LPP Solver",
-        "description": "Web app that solves linear programming problems with the simplex method to allocate resources efficiently.",
+        "description": "Solves two-variable linear programming problems with the Two-Phase Simplex Method, then draws the feasible region and marks the best point.",
         "skills": [
+          "JavaScript",
           "Simplex Method",
-          "Optimisation",
-          "HTML"
+          "Chart.js"
         ],
-        "repo": "https://github.com/Benjamin-G-Leo/Project_001"
+        "repo": "https://github.com/Benjamin-G-Leo/Project_001",
+        "live": "https://benjamin-g-leo.github.io/Project_001/"
       }
     ]
   }

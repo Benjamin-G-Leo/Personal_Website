@@ -4,8 +4,18 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import data from "@/data/projects.json";
+import projects from "@/data/projects.json";
 import styles from "./Projects.module.css";
+
+type Project = {
+  name: string;
+  description: string;
+  skills: string[];
+  repo?: string; // left out for private projects
+  live?: string;
+  video?: string;
+};
+const data: { id: string; title: string; tagline: string; projects: Project[] }[] = projects;
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -236,18 +246,19 @@ export default function Projects() {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  {p.live && p.repo ? (
-                    // two separate links, so the card itself is not a link (anchors cannot nest)
+                  {p.live || p.video ? (
+                    // separate links, so the card itself is not a link (anchors cannot nest)
                     <div className={styles.links}>
-                      <a href={p.repo} target="_blank" rel="noreferrer">VIEW ON GITHUB →</a>
-                      <a href={p.live} target="_blank" rel="noreferrer">LIVE DEMO →</a>
+                      {p.repo && <a href={p.repo} target="_blank" rel="noreferrer">VIEW ON GITHUB →</a>}
+                      {p.live && <a href={p.live} target="_blank" rel="noreferrer">LIVE DEMO →</a>}
+                      {p.video && <a href={p.video} target="_blank" rel="noreferrer">WATCH DEMO →</a>}
                     </div>
                   ) : (
                     <span className={styles.link}>{p.repo ? "VIEW ON GITHUB →" : "PRIVATE REPO"}</span>
                   )}
                 </div>
               );
-              return p.repo && !p.live ? (
+              return p.repo && !p.live && !p.video ? (
                 <a key={p.name} href={p.repo} target="_blank" rel="noreferrer" className={styles.card} onPointerMove={tilt} onPointerLeave={untilt}>
                   {inner}
                 </a>

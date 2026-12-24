@@ -62,7 +62,7 @@ The words live in JSON, so most updates never touch a component.
 
 | File | Controls |
 |---|---|
-| [`data/projects.json`](data/projects.json) | Domains, project cards, skill tags, and repo and demo links. Leave out `repo` for a private project. |
+| [`data/projects.json`](data/projects.json) | Domains, project cards, skill tags, and `repo`, `live` and `video` links. Leave out `repo` for a private project. |
 | [`data/about.json`](data/about.json) | Bio, education, skills, leadership and certifications |
 | [`data/profile.json`](data/profile.json) | Name and contact links |
 
