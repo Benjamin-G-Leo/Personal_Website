@@ -1,68 +1,85 @@
-# Personal Website
+<div align="center">
 
-A Spider-Man themed portfolio for Ben Gary Leo. As you scroll, a web thread runs down the page and project cards swing into view, grouped by domain with their skills.
+# Ben Gary Leo: Portfolio
 
-Built with **Next.js 16 (App Router)**, **React**, **TypeScript** and **GSAP + ScrollTrigger**.
+**A Spider-Man themed portfolio. Scroll down,<br>and a web thread pulls each project into view.**
 
-## What's built so far
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?logo=greensock&logoColor=white)
+![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?logo=vercel&logoColor=white)
+
+[**Visit the site**](https://personal-website-ben-c6ea.vercel.app) · [**What's on it**](#whats-on-it) · [**Edit the content**](#edit-the-content) · [**Run it**](#run-it)
+
+<a href="https://personal-website-ben-c6ea.vercel.app"><img src="docs/screenshots/hero.jpg" width="820" alt="Hero section: a spider hanging from a thread above the name Ben Gary Leo"></a>
+
+</div>
+
+---
+
+## What's on it
 
 | Section | What it does |
 |---|---|
-| **Nav** | Sticky bar with a BGL logo and About / Projects / Contact links. Transparent over the hero, solid after it, highlights the active section, smooth scrolls. |
-| **Hero** | Web lines draw themselves on load, a spider dangles on a thread that stretches as you scroll, comic-style title with red and blue offset shadows. |
-| **About ("Origin Story")** | Bio, education, leadership, skills and certifications, taken from the resume. |
-| **Projects** | A web thread draws down the page as you scroll. Four domains (AI & Data Systems, Web & Frontend, Games, Algorithms & Optimisation) with cards that swing in and link to GitHub. |
-| **Contact** | GitHub, LinkedIn and email buttons. |
+| **Hero** | Web lines draw themselves, and a spider hangs on a thread that stretches as you scroll. |
+| **About** | The "origin story": bio, education, leadership, skills and certifications. |
+| **Projects** | Four domains joined by one web thread. Cards swing in, with links to the code and live demos. |
+| **Contact** | GitHub, LinkedIn and email. |
 
-Animations respect `prefers-reduced-motion`. The layout was checked at 375px (phone) and desktop widths.
+![Projects section with cards grouped under AI and Data Systems](docs/screenshots/projects.jpg)
 
-## Editing content
+**Motion is optional.** Animations respect `prefers-reduced-motion`, and the layout has been checked at phone (375px) and
+desktop widths.
 
-All text lives in JSON files, so you rarely need to touch components.
+## Edit the content
+
+The words live in JSON, so most updates never touch a component.
 
 | File | Controls |
 |---|---|
-| `data/projects.json` | Project domains, cards, descriptions, skill tags and repo links. Leave out `repo` for a private project. |
-| `data/about.json` | Bio, education, skills, leadership, certifications. |
-| `data/profile.json` | Name and GitHub / LinkedIn / email links. |
+| [`data/projects.json`](data/projects.json) | Domains, project cards, skill tags, and repo and demo links. Leave out `repo` for a private project. |
+| [`data/about.json`](data/about.json) | Bio, education, skills, leadership and certifications |
+| [`data/profile.json`](data/profile.json) | Name and contact links |
 
-## Project structure
+## Run it
 
-```
-app/            layout, global styles, home page
-components/     Nav, Hero, About, Projects, Contact (each with a CSS module)
-data/           JSON content files
-public/         static assets
-graphify-out/   knowledge graph of this codebase (see below)
-```
-
-## Running locally
+You need Node.js 20.9 or later.
 
 ```bash
+git clone https://github.com/Benjamin-G-Leo/Personal_Website.git
+cd Personal_Website
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Other scripts: `npm run build`, `npm run lint`.
+Open http://localhost:3000. Also available: `npm run build` and `npm run lint`.
 
-## Deployment
+## Built with
 
-Hosted on Vercel, linked to this repository (project `personal-website`, production branch `main`). Every push to `main` deploys automatically.
+| Area | Technology |
+|---|---|
+| **Framework** | Next.js 16 (App Router), React 19, TypeScript |
+| **Motion** | GSAP with ScrollTrigger, Lenis smooth scrolling |
+| **Styling** | One CSS module per component |
+| **Security** | Content Security Policy and other headers, set in [`next.config.ts`](next.config.ts) |
+| **Hosting** | Vercel; every push to `main` deploys |
 
-> Note: Vercel's default Deployment Protection is on, so the site currently asks for a Vercel login. To make it public, turn off Vercel Authentication for the project in the Vercel dashboard under Settings, Deployment Protection.
+## Explore the code
 
-## Knowledge graph
-
-`graphify-out/` holds a [graphify](https://github.com/safishamsi/graphify) knowledge graph of the code:
-
-- `graph.html`: interactive graph, open in a browser
-- `GRAPH_REPORT.md`: plain-language summary of the structure
-- `graph.json`: raw graph data
-
-It is built from the code structure only (no LLM), so every edge is extracted directly from the source.
+| Path | What's there |
+|---|---|
+| [`app/`](app) | Layout, global styles and the home page |
+| [`components/`](components) | Each section, plus the loader, cursor, background and smooth scrolling |
+| [`data/`](data) | All the content |
+| [`graphify-out/`](graphify-out/GRAPH_REPORT.md) | A map of the code, made with [graphify](https://github.com/safishamsi/graphify). Download `graph.html` to explore it. |
 
 ## Next ideas
 
-- Real project screenshots or demo links on the cards
-- Resume download button
-- Custom domain
+- [ ] Project screenshots on the cards
+- [ ] Resume download
+- [ ] Custom domain
+
+---
+
+<sub>A personal fan-themed project, not affiliated with Marvel or Sony.</sub>
